@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jacqueline Sangare — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #faf8f4;
+  --ink: #1a1712;
+  --accent: #c85a2a;
+  --accent2: #2a6b5a;
+  --muted: #8a8278;
+  --border: #e2ddd6;
+  --surface: #f2ede6;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* CURSOR */
+* { cursor: none !important; }
+.cursor {
+  position: fixed;
+  width: 8px; height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.15s ease;
+  mix-blend-mode: multiply;
+}
+.cursor-ring {
+  position: fixed;
+  width: 32px; height: 32px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transition: all 0.12s ease;
+  mix-blend-mode: multiply;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.5rem 4rem;
+  background: rgba(250, 248, 244, 0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s;
+}
+nav.scrolled { border-color: var(--border); }
+
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.nav-logo span { color: var(--accent); }
+
+.nav-links {
+  display: flex; gap: 2.5rem;
+  list-style: none;
+}
+.nav-links a {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  text-decoration: none;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--ink); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 0 4rem;
+  padding-top: 6rem;
+  gap: 4rem;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 80% at 80% 50%, rgba(200, 90, 42, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 60% at 10% 80%, rgba(42, 107, 90, 0.05) 0%, transparent 50%);
+}
+
+.hero-text { position: relative; z-index: 1; }
+
+.hero-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+  display: flex; align-items: center; gap: 1rem;
+  opacity: 0; animation: fadeUp 0.8s ease 0.2s both;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: block;
+  width: 40px; height: 1px;
+  background: var(--accent);
+}
+
+.hero-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.5rem, 6vw, 5.5rem);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+  opacity: 0; animation: fadeUp 0.8s ease 0.35s both;
+}
+.hero-name em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-title {
+  font-size: 0.9rem;
+  color: var(--muted);
+  max-width: 420px;
+  line-height: 1.8;
+  margin-bottom: 2.5rem;
+  opacity: 0; animation: fadeUp 0.8s ease 0.5s both;
+}
+
+.hero-tags {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-bottom: 3rem;
+  opacity: 0; animation: fadeUp 0.8s ease 0.6s both;
+}
+.tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  background: var(--surface);
+}
+
+.hero-cta {
+  display: flex; gap: 1rem; align-items: center;
+  opacity: 0; animation: fadeUp 0.8s ease 0.7s both;
+}
+.btn-primary {
+  padding: 12px 28px;
+  background: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: 'DM Mono', monospace;
+  transition: all 0.2s;
+  border: 1px solid var(--ink);
+}
+.btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+.btn-secondary {
+  padding: 12px 28px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: 'DM Mono', monospace;
+  border: 1px solid var(--border);
+  transition: all 0.2s;
+}
+.btn-secondary:hover { border-color: var(--ink); }
+
+.hero-visual {
+  position: relative; z-index: 1;
+  opacity: 0; animation: fadeLeft 0.8s ease 0.4s both;
+}
+
+.hero-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 2.5rem;
+  position: relative;
+}
+.hero-card::before {
+  content: '';
+  position: absolute;
+  top: -6px; left: -6px;
+  right: 6px; bottom: 6px;
+  border: 1px solid var(--accent);
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+.stat-item {}
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.8rem;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--accent);
+}
+.stat-label {
+  font-size: 0.72rem;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  margin-top: 4px;
+}
+
+.availability {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #2ecc71;
+  box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.2);
+  animation: pulse 2s infinite;
+}
+
+/* ABOUT */
+section { padding: 6rem 4rem; }
+
+.section-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+  display: flex; align-items: center; gap: 1rem;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+  max-width: 60px;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 300;
+  line-height: 1.2;
+  margin-bottom: 2rem;
+}
+.section-title em { font-style: italic; color: var(--accent); }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.about-text p {
+  color: var(--muted);
+  line-height: 1.9;
+  margin-bottom: 1.2rem;
+  font-size: 0.95rem;
+}
+.about-text p strong { color: var(--ink); font-weight: 500; }
+
+.skills-list {
+  display: flex; flex-direction: column; gap: 1rem;
+}
+.skill-row {
+  display: flex; align-items: center; gap: 1rem;
+}
+.skill-name {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+  width: 120px;
+  flex-shrink: 0;
+}
+.skill-bar {
+  flex: 1;
+  height: 3px;
+  background: var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.skill-fill {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  background: var(--accent);
+  width: 0;
+  transition: width 1.2s ease;
+}
+.skill-row:nth-child(even) .skill-fill { background: var(--accent2); }
+
+/* PROJECTS */
+.projects-section { background: var(--ink); color: var(--bg); }
+.projects-section .section-label { color: var(--accent); }
+.projects-section .section-label::after { background: rgba(255,255,255,0.1); }
+.projects-section .section-title { color: var(--bg); }
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(255,255,255,0.08);
+  margin-top: 3rem;
+}
+
+.project-card {
+  background: var(--ink);
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+.project-card:hover { background: #252015; }
+
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 0.3s;
+  transform-origin: left;
+}
+.project-card:hover::before { transform: scaleX(1); }
+
+.project-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem;
+  font-weight: 300;
+  color: rgba(255,255,255,0.06);
+  margin-bottom: 1rem;
+  line-height: 1;
+}
+
+.project-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 400;
+  margin-bottom: 0.5rem;
+  color: var(--bg);
+}
+
+.project-subtitle {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.project-desc {
+  font-size: 0.85rem;
+  color: rgba(250,248,244,0.5);
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.project-stack {
+  display: flex; flex-wrap: wrap; gap: 6px;
+}
+.stack-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  padding: 3px 8px;
+  border: 1px solid rgba(255,255,255,0.12);
+  color: rgba(250,248,244,0.4);
+  letter-spacing: 0.05em;
+}
+
+.project-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 1.5rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  text-decoration: none;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: gap 0.2s;
+}
+.project-link:hover { gap: 10px; }
+
+/* EXPERIENCE */
+.timeline { position: relative; padding-left: 2rem; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 1px;
+  background: var(--border);
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 3rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease;
+}
+.timeline-item.visible { opacity: 1; transform: none; }
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -2rem;
+  top: 6px;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+}
+
+.timeline-date {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+}
+.timeline-role {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 400;
+  margin-bottom: 0.2rem;
+}
+.timeline-company {
+  font-size: 0.8rem;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+  font-weight: 500;
+}
+.timeline-desc {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* CONTACT */
+.contact-section {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.contact-info { display: flex; flex-direction: column; gap: 1.2rem; }
+.contact-item {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1rem 1.2rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+.contact-icon {
+  font-size: 1rem;
+  width: 36px; text-align: center;
+}
+.contact-detail { font-size: 0.85rem; color: var(--muted); }
+.contact-detail strong { display: block; color: var(--ink); font-weight: 500; font-size: 0.75rem; font-family: 'DM Mono', monospace; letter-spacing: 0.05em; margin-bottom: 2px; }
+
+.contact-message {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 300;
+  line-height: 1.4;
+  margin-bottom: 2rem;
+}
+.contact-message em { font-style: italic; color: var(--accent); }
+
+/* FOOTER */
+footer {
+  padding: 2rem 4rem;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-copy {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+.footer-links { display: flex; gap: 1.5rem; }
+.footer-links a {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--muted);
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--accent); }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeLeft {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.2); }
+  50% { box-shadow: 0 0 0 6px rgba(46, 204, 113, 0.1); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  nav { padding: 1.2rem 2rem; }
+  .nav-links { display: none; }
+  .hero { grid-template-columns: 1fr; padding: 6rem 2rem 3rem; }
+  .hero-visual { display: none; }
+  section { padding: 4rem 2rem; }
+  .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+  footer { padding: 1.5rem 2rem; flex-direction: column; gap: 1rem; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav id="navbar">
+  <div class="nav-logo">J.<span>Sangare</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#projects">Projets</a></li>
+    <li><a href="#experience">Expérience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-text">
+    <div class="hero-eyebrow">Disponible · Bamako, Mali</div>
+    <h1 class="hero-name">
+      Jacqueline<br>
+      <em>Doufing</em><br>
+      Sangare
+    </h1>
+    <p class="hero-title">
+      Développeuse Frontend & UI Designer avec une double expertise en marketing digital. Je construis des interfaces qui fonctionnent <em>et</em> qui se vendent.
+    </p>
+    <div class="hero-tags">
+      <span class="tag">HTML · CSS · JS</span>
+      <span class="tag">Angular · Ionic</span>
+      <span class="tag">Figma · UI Design</span>
+      <span class="tag">Firebase</span>
+      <span class="tag">Marketing Digital</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">Voir mes projets</a>
+      <a href="#contact" class="btn-secondary">Me contacter</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="stat-grid">
+        <div class="stat-item">
+          <div class="stat-num">4+</div>
+          <div class="stat-label">Années de formation</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Projets réalisés</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Expériences pro</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">M2</div>
+          <div class="stat-label">Génie Logiciel</div>
+        </div>
+      </div>
+      <div class="availability">
+        <div class="dot"></div>
+        Disponible immédiatement · Présentiel ou hybride
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">01 — À propos</div>
+  <div class="about-grid">
+    <div>
+      <h2 class="section-title">Dev qui comprend<br>le <em>marketing.</em></h2>
+      <div class="about-text">
+        <p>Je suis <strong>Jacqueline Doufing Sangare</strong>, développeuse frontend et UI designer basée à Bamako. Ce qui me distingue : je construis des produits numériques en comprenant à la fois la technique et la communication.</p>
+        <p>Après un stage de développement chez <strong>CGTech</strong>, j'ai naturellement glissé vers le marketing digital où j'ai piloté la communication du projet <strong>Ciwara</strong> — une app mobile d'aide aux élèves maliens.</p>
+        <p>En M2 Génie Logiciel à <strong>Technolab-ISTA</strong>, je continue à construire mon portfolio projet par projet, avec une approche qui mêle design, code et stratégie.</p>
+      </div>
+    </div>
+    <div>
+      <div class="skills-list" id="skillsList">
+        <div class="skill-row">
+          <span class="skill-name">HTML / CSS</span>
+          <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">JavaScript</span>
+          <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">Angular · Ionic</span>
+          <div class="skill-bar"><div class="skill-fill" data-width="70"></div></div>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">Figma · UI Design</span>
+          <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">Firebase</span>
+          <div class="skill-bar"><div class="skill-fill" data-width="65"></div></div>
+        </div>
+        <div class="skill-row">
+          <span class="skill-name">Marketing Digital</span>
+          <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="projects-section">
+  <div class="section-label">02 — Projets</div>
+  <h2 class="section-title">Ce que j'ai <em>construit.</em></h2>
+
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-num">01</div>
+      <div class="project-subtitle">Application Mobile</div>
+      <h3 class="project-title">Ciwara</h3>
+      <p class="project-desc">Application d'aide aux élèves maliens. UI Design, développement frontend, intégration IA et base de données des sujets BAC. Suivi de la communication digitale.</p>
+      <div class="project-stack">
+        <span class="stack-tag">Flutter</span>
+        <span class="stack-tag">Figma</span>
+        <span class="stack-tag">Firebase</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">02</div>
+      <div class="project-subtitle">Application Mobile Santé</div>
+      <h3 class="project-title">Den Ba</h3>
+      <p class="project-desc">Application de santé maternelle et infantile. Développement frontend avec authentification, formulaires dynamiques et gestion des données patients.</p>
+      <div class="project-stack">
+        <span class="stack-tag">Angular</span>
+        <span class="stack-tag">Ionic</span>
+        <span class="stack-tag">Firebase Auth</span>
+        <span class="stack-tag">MySQL</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">03</div>
+      <div class="project-subtitle">Outil Web · IA</div>
+      <h3 class="project-title">CaptionCraft</h3>
+      <p class="project-desc">Générateur de légendes pour réseaux sociaux propulsé par IA. Construit pour résoudre un vrai problème quotidien en marketing digital.</p>
+      <div class="project-stack">
+        <span class="stack-tag">HTML</span>
+        <span class="stack-tag">CSS</span>
+        <span class="stack-tag">JavaScript</span>
+        <span class="stack-tag">API IA</span>
+      </div>
+      <a href="https://github.com/Jacquie445/caption-craft" target="_blank" class="project-link">Voir sur GitHub →</a>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">03 — Expérience</div>
+  <div class="about-grid">
+    <div>
+      <h2 class="section-title">Mon <em>parcours.</em></h2>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-date">Mai 2025 — Aujourd'hui</div>
+        <div class="timeline-role">Responsable Marketing & Communication</div>
+        <div class="timeline-company">CGTech · Bamako</div>
+        <div class="timeline-desc">Création de contenus digitaux, conception visuelle (affiches, vidéos), suivi de communication du projet Ciwara, mise en place des stratégies marketing.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">Fév 2025 — Avr 2025</div>
+        <div class="timeline-role">Stagiaire Développeuse Frontend & UI Designer</div>
+        <div class="timeline-company">CGTech · Bamako</div>
+        <div class="timeline-desc">Intégration UI, développement Flutter, maquettage Figma et travail en méthode agile sur des projets mobiles.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">2025 — 2026</div>
+        <div class="timeline-role">Master 2 — Génie Logiciel</div>
+        <div class="timeline-company">Technolab-ISTA · En cours</div>
+        <div class="timeline-desc">Spécialisation en développement logiciel avancé, architecture système et gestion de projets informatiques.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="section-label">04 — Contact</div>
+  <div class="contact-grid">
+    <div>
+      <p class="contact-message">Travaillons<br>ensemble sur votre<br><em>prochain projet.</em></p>
+      <a href="mailto:jacquelinesangare70@gmail.com" class="btn-primary">Envoyer un message</a>
+    </div>
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-icon">✉</div>
+        <div class="contact-detail">
+          <strong>Email</strong>
+          jacquelinesangare70@gmail.com
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">☎</div>
+        <div class="contact-detail">
+          <strong>Téléphone</strong>
+          +223 82 22 65 34
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div class="contact-detail">
+          <strong>Localisation</strong>
+          Bamako, Mali · Disponible immédiatement
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">💼</div>
+        <div class="contact-detail">
+          <strong>LinkedIn</strong>
+          linkedin.com/in/jacqueline-sangare
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-copy">© 2025 Jacqueline Doufing Sangare · Tous droits réservés</div>
+  <div class="footer-links">
+    <a href="https://github.com/Jacquie445" target="_blank">GitHub</a>
+    <a href="https://www.linkedin.com/in/jacqueline-doufing-sangare-722743331" target="_blank">LinkedIn</a>
+    <a href="mailto:jacquelinesangare70@gmail.com">Email</a>
+  </div>
+</footer>
+
+<script>
+// Cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx - 4 + 'px';
+  cursor.style.top = my - 4 + 'px';
+});
+
+function animateRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx - 16 + 'px';
+  ring.style.top = ry - 16 + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+// Nav scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Skill bars animation
+const skillObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('.skill-fill').forEach(fill => {
+        fill.style.width = fill.dataset.width + '%';
+      });
+      skillObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+
+const skillsList = document.getElementById('skillsList');
+if (skillsList) skillObserver.observe(skillsList);
+
+// Timeline animation
+const timelineObserver = new IntersectionObserver(entries => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 150);
+    }
+  });
+}, { threshold: 0.2 });
+
+document.querySelectorAll('.timeline-item').forEach(item => timelineObserver.observe(item));
+</script>
+</body>
+</html>
